@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>DinDin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ================= ÍNDICE LATERAL ================= -->
+<div class="menu-fundo" id="menuFundo"></div>
+<aside class="menu" id="menuLateral" aria-label="Índice">
+  <div class="menu-topo">
+    <span class="menu-marca">Din<em>Din</em></span>
+    <button type="button" class="btn-recolher" id="btnRecolher" aria-label="Fechar o índice" title="Abrir/fechar o índice">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="menu-busca" id="menuBusca">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="campoBusca" type="search" placeholder="Pesquisar…" aria-label="Pesquisar lançamentos">
+  </div>
+
+  <nav>
+    <a class="menu-item ativo" href="#inicio" data-nav="inicio" title="Página inicial">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/></svg>
+      <span class="menu-rotulo">Página inicial</span>
+    </a>
+    <a class="menu-item" href="#transacoes" data-nav="transacoes" title="Transações">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+      <span class="menu-rotulo">Transações</span>
+    </a>
+    <a class="menu-item" href="#contas" data-nav="contas" title="Contas a pagar">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      <span class="menu-rotulo">Contas a pagar</span>
+    </a>
+    <a class="menu-item" href="#relatorios" data-nav="relatorios" title="Relatórios">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span class="menu-rotulo">Relatórios</span>
+    </a>
+  </nav>
+
+  <div class="menu-rodape">
+    <p class="menu-secao">Importações</p>
+    <nav>
+      <a class="menu-item" href="#importacoes" data-nav="importacoes" title="Importações e backup">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span class="menu-rotulo">Importações</span>
+      </a>
+    </nav>
+  </div>
+</aside>
+
+<main class="conteudo">
+<div class="pagina">
+
+  <div class="barra-celular">
+    <button type="button" class="btn-menu" id="btnAbrirMenu" aria-label="Abrir o índice">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <span class="marca">Din<em>Din</em></span>
+  </div>
+
+  <!-- ================= PÁGINA INICIAL ================= -->
+  <section id="inicio">
+    <header class="topo">
+      <div>
+        <h1>Olá, <span class="nome" id="saudacaoNome">por aqui</span></h1>
+        <p>Anote o que entra, o que sai e o que ainda vai vencer — e veja o mês fechar no azul.</p>
+        <button type="button" class="btn-perfil" id="btnEditarPerfil">Editar meu nome e renda</button>
+      </div>
+      <div class="mes-seletor" aria-label="Escolher o mês">
+        <button type="button" id="mesAnterior" aria-label="Mês anterior">‹</button>
+        <div class="mes-atual"><span id="mesNome">—</span><small id="mesResumo"></small></div>
+        <button type="button" id="mesSeguinte" aria-label="Próximo mês">›</button>
+      </div>
+    </header>
+
+    <div class="painel" aria-label="Resumo do mês">
+      <div class="cartao saldo">
+        <p class="rotulo">Saldo do mês</p>
+        <p class="valor" id="saldoMes">R$ 0,00</p>
+        <p class="detalhe" id="saldoDetalhe">Entradas menos gastos do mês escolhido.</p>
+      </div>
+      <div class="cartao">
+        <p class="rotulo"><span class="ponto verde"></span>Entradas</p>
+        <p class="valor entrada" id="totalEntradas">R$ 0,00</p>
+        <p class="detalhe" id="qtdEntradas"></p>
+      </div>
+      <div class="cartao">
+        <p class="rotulo"><span class="ponto vermelho"></span>Gastos</p>
+        <p class="valor gasto" id="totalGastos">R$ 0,00</p>
+        <p class="detalhe" id="qtdGastos"></p>
+      </div>
+      <div class="cartao">
+        <p class="rotulo"><span class="ponto amarelo"></span>A pagar</p>
+        <p class="valor" id="totalAPagar">R$ 0,00</p>
+        <p class="detalhe" id="qtdAPagar"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANSAÇÕES ================= -->
+  <section id="transacoes" class="bloco-sem-caixa">
+    <h2>Transações</h2>
+    <p class="sub">Lance o que entrou e o que saiu, e encontre tudo na lista ao lado.</p>
+    <div class="grade">
+      <section class="bloco" id="blocoFormulario" style="margin-bottom:0">
+        <h2 id="formTitulo">Novo lançamento</h2>
+        <p class="sub">Entrou ou saiu? Registra aqui em segundos.</p>
+        <form id="formLancamento" novalidate>
+          <div class="tipo-toggle" role="group" aria-label="Tipo do lançamento">
+            <button type="button" id="tipoGasto">− Gasto</button>
+            <button type="button" id="tipoEntrada">+ Entrada</button>
+          </div>
+          <div class="erro" id="formErro" role="alert"></div>
+          <label class="campo"><span>Descrição</span>
+            <input id="campoDescricao" type="text" placeholder="Ex.: Mercado da semana" autocomplete="off" maxlength="80">
+          </label>
+          <div class="dois-campos">
+            <label class="campo"><span>Valor (R$)</span>
+              <input id="campoValor" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off">
+            </label>
+            <label class="campo"><span>Data</span>
+              <input id="campoData" type="date">
+            </label>
+          </div>
+          <label class="campo"><span>Categoria</span>
+            <select id="campoCategoria"></select>
+          </label>
+          <div class="form-acoes">
+            <button class="btn-principal" type="submit" id="btnSalvar">Adicionar gasto</button>
+            <button class="btn-fantasma" type="button" id="btnCancelarEdicao" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="bloco" style="margin-bottom:0">
+        <h2>Lançamentos do mês</h2>
+        <p class="sub" id="listaSub">Tudo que entrou e saiu no mês escolhido. Use o Pesquisar do índice para encontrar algo.</p>
+        <div class="ferramentas">
+          <div class="filtros" id="filtrosTipo" role="group" aria-label="Filtrar por tipo">
+            <button type="button" class="chip ativo" data-filtro-tipo="todos">Todos</button>
+            <button type="button" class="chip" data-filtro-tipo="entrada">Entradas</button>
+            <button type="button" class="chip" data-filtro-tipo="gasto">Gastos</button>
+            <select id="filtroCategoria" aria-label="Filtrar por categoria">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
+        </div>
+        <ul class="lista" id="listaLancamentos"></ul>
+        <div class="vazio" id="listaVazia" hidden>
+          <p class="titulo" id="listaVaziaTitulo">Nada por aqui ainda</p>
+          <p id="listaVaziaTexto">Adicione o primeiro lançamento do mês no formulário.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= CONTAS A PAGAR (direto na tela, sem expandir) ================= -->
+  <section id="contas" class="bloco-sem-caixa">
+    <h2>Contas a pagar</h2>
+    <p class="sub">Ao marcar como paga, a conta vira um gasto no mês do pagamento.</p>
+    <div class="grade-contas">
+      <section class="bloco" style="margin-bottom:0">
+        <div class="filtros" id="filtrosContas" role="group" aria-label="Filtrar contas" style="margin-bottom:8px">
+          <button type="button" class="chip ativo" data-filtro-conta="pendentes">Pendentes</button>
+          <button type="button" class="chip" data-filtro-conta="pagas">Pagas</button>
+          <button type="button" class="chip" data-filtro-conta="todas">Todas</button>
+        </div>
+        <ul class="lista" id="listaContas"></ul>
+        <div class="vazio" id="contasVazias" hidden>
+          <p class="titulo">Nenhuma conta por aqui</p>
+          <p>Quando uma conta aparecer, cadastre no formulário ao lado pra não esquecer do vencimento.</p>
+        </div>
+      </section>
+
+      <section class="bloco" id="blocoContaForm" style="margin-bottom:0">
+        <h2 id="contaFormTitulo">Nova conta a pagar</h2>
+        <p class="sub">Nome, valor e vencimento — só isso.</p>
+        <form id="formConta" novalidate>
+          <div class="erro" id="contaErro" role="alert"></div>
+          <label class="campo"><span>Descrição</span>
+            <input id="contaDescricao" type="text" placeholder="Ex.: Internet" autocomplete="off" maxlength="80">
+          </label>
+          <div class="dois-campos">
+            <label class="campo"><span>Valor (R$)</span>
+              <input id="contaValor" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off">
+            </label>
+            <label class="campo"><span>Vencimento</span>
+              <input id="contaVencimento" type="date">
+            </label>
+          </div>
+          <label class="campo"><span>Categoria</span>
+            <select id="contaCategoria"></select>
+          </label>
+          <div class="form-acoes">
+            <button class="btn-principal" type="submit" id="btnSalvarConta">Adicionar conta</button>
+            <button class="btn-fantasma" type="button" id="btnCancelarConta" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= RELATÓRIOS ================= -->
+  <section class="bloco" id="relatorios">
+    <h2>Relatórios</h2>
+    <p class="sub">Para onde o dinheiro foi: gastos do mês por categoria, do maior para o menor. Cada categoria tem sua cor — bateu o olho, já sabe onde gastou mais.</p>
+    <div id="graficoCategorias"></div>
+    <div class="legenda" id="legendaCategorias"></div>
+    <div class="vazio" id="graficoVazio" hidden>
+      <p class="titulo">Sem gastos neste mês</p>
+      <p>Assim que você lançar um gasto, ele aparece aqui com a cor da categoria.</p>
+    </div>
+  </section>
+
+  <!-- ================= IMPORTAÇÕES ================= -->
+  <section class="bloco" id="importacoes" style="margin-bottom:0">
+    <h2>Importações</h2>
+    <p class="sub"><strong style="color:var(--texto)">Seus dados ficam neste navegador.</strong> Sem conta e sem servidor por enquanto: se limpar o histórico/cache, eles somem. Exporte uma cópia de vez em quando pra guardar — o CSV leva a cor de cada categoria junto.</p>
+    <div class="importacoes-acoes">
+      <button type="button" class="btn-fantasma" id="btnExportarCsv">Exportar CSV</button>
+      <button type="button" class="btn-fantasma" id="btnBackup">Baixar backup</button>
+      <button type="button" class="btn-fantasma" id="btnImportar">Restaurar backup</button>
+      <input type="file" id="arquivoBackup" accept="application/json" hidden>
+      <button type="button" class="btn-perigo" id="btnApagarTudo">Apagar tudo</button>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- ================= QUESTIONÁRIO DE BOAS-VINDAS ================= -->
+<div class="modal-fundo" id="boasVindasFundo" role="dialog" aria-modal="true" aria-labelledby="boasVindasTitulo">
+  <div class="modal">
+    <h3 id="boasVindasTitulo">Bem-vindo ao <span class="destaque">DinDin</span></h3>
+    <p>Dois minutinhos de perguntas e o DinDin já abre com a sua cara — e com o seu salário contando no saldo do mês.</p>
+    <form id="formPerfil" novalidate>
+      <div class="erro" id="perfilErro" role="alert"></div>
+      <label class="campo"><span>Digite seu nome</span>
+        <input id="perfilNome" type="text" placeholder="Ex.: Vitória" autocomplete="name" maxlength="40">
+      </label>
+      <p class="pergunta">Você tem renda fixa?</p>
+      <div class="sim-nao" role="group" aria-label="Você tem renda fixa?">
+        <button type="button" id="rendaSim">Sim, todo mês</button>
+        <button type="button" id="rendaNao">Não</button>
+      </div>
+      <label class="campo" id="campoRendaValor" hidden><span>Quanto você recebe por mês? (R$)</span>
+        <input id="perfilRenda" type="text" inputmode="decimal" placeholder="Ex.: 3.200,00" autocomplete="off">
+      </label>
+      <div class="form-acoes">
+        <button class="btn-principal" type="submit" id="btnSalvarPerfil">Começar a usar</button>
+        <button class="btn-fantasma" type="button" id="btnCancelarPerfil" hidden>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal de confirmação (alert/confirm não funcionam dentro do app) -->
+<div class="modal-fundo" id="modalFundo" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+  <div class="modal">
+    <h3 id="modalTitulo">Excluir?</h3>
+    <p id="modalTexto"></p>
+    <div class="modal-acoes">
+      <button type="button" class="btn-fantasma" id="modalCancelar">Voltar</button>
+      <button type="button" class="btn-excluir" id="modalConfirmar">Excluir</button>
+    </div>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status"></div>
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>
